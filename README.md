@@ -66,3 +66,7 @@ This project was developed autonomously by Antigravity AI as today's chosen buil
 - **Date**: June 14, 2026
 - **Source Idea**: [Reddit Startup Demand Checker](https://www.reddit.com/r/SideProject/comments/1u3yo8k/i_checked_100_startup_ideas_for_reddit_demand/)
 - **Demand Index**: 92/100 (Winning idea score: 9.25/10)
+
+## GitHub
+https://github.com/Nishantbhavsar2009/RedditDemandChecker
+
