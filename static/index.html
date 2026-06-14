@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDDIT // STARTUP DEMAND CHECKER</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Top System Telemetry Bar -->
+    <header class="sys-bar">
+        <div class="sys-info">SYS: OK // VERSION: 1.0.0 // LOC: IND</div>
+        <div class="sys-time" id="sys-time">2026-06-14T21:10:12Z</div>
+    </header>
+
+    <main class="app-container">
+        <!-- Sidebar Navigation & Status -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="reddit-icon">☄</span>
+                <h1>DEMAND_SCAN</h1>
+            </div>
+            
+            <div class="control-box">
+                <label for="concept-input" class="input-label">RUN VALIDATION PARAMETER:</label>
+                <div class="search-group">
+                    <input type="text" id="concept-input" placeholder="e.g. personal crm, note taking, developer tools" autofocus autocomplete="off">
+                    <button id="scan-btn" class="btn-primary">INITIATE_SCAN</button>
+                </div>
+            </div>
+
+            <!-- Terminal Execution Logs -->
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">TELEMETRY_LOG</span>
+                </div>
+                <div class="terminal-body" id="log-container">
+                    <div class="log-line">[SYSTEM] Waiting for target concept parameter...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Area -->
+        <section class="dashboard">
+            <!-- Idle / Welcome State -->
+            <div id="idle-state" class="center-content">
+                <div class="grid-overlay"></div>
+                <div class="instruction-box">
+                    <h2>READY_FOR_INPUT</h2>
+                    <p>Enter a startup concept or product keyword in the sidebar to scan Reddit subreddits (r/SideProject, r/SaaS, r/startups, etc.) for organic user frustrations, complaints, and named competitors.</p>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="center-content hidden">
+                <div class="loading-spinner"></div>
+                <h2>ANALYZING_REDDIT_FRUSTRATIONS...</h2>
+                <p>Scraping target subreddits, analyzing semantic keyword structures, and computing demand scoring.</p>
+            </div>
+
+            <!-- Dashboard Contents -->
+            <div id="dashboard-results" class="dashboard-grid hidden">
+                <!-- Score Card & Key Stats -->
+                <div class="dashboard-row top-row">
+                    <div class="card score-card">
+                        <h3>DEMAND_INDEX</h3>
+                        <div class="score-display">
+                            <svg class="score-circle-svg" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="value" id="score-circle" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <span id="score-num">0</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="score-label" id="score-status">EVALUATING</div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <h3>METRIC_SUMMARY</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-label">VOLUME_LEVEL:</span>
+                                <span class="metric-value" id="val-volume">MODERATE</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">SCANNED_POSTS:</span>
+                                <span class="metric-value" id="val-posts">24</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">COMPETITORS:</span>
+                                <span class="metric-value" id="val-competitors">3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qualitative Analysis explanation -->
+                <div class="dashboard-row explanation-row" id="explanation-container">
+                    <div class="card full-width-card">
+                        <h3>QUALITATIVE_DEMAND_ANALYSIS</h3>
+                        <p id="demand-desc" class="mono-text">Analyzing market sentiment from scanned threads...</p>
+                    </div>
+                </div>
+
+                <!-- Core Frustrations / Pain Points Grid -->
+                <div class="dashboard-row main-row">
+                    <div class="card flex-grow-card flex-2">
+                        <h3>USER_FRUSTRATIONS_IDENTIFIED</h3>
+                        <div class="pains-list" id="pains-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Competitors & Opportunity List -->
+                    <div class="card flex-grow-card flex-1">
+                        <h3>COMPETITORS_MENTIONED</h3>
+                        <ul class="comp-list" id="comp-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+
+                        <h3 class="margin-top-h3">PRODUCT_OPPORTUNITIES</h3>
+                        <ul class="opp-list" id="opp-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Detailed Raw Thread List -->
+                <div class="dashboard-row bottom-row">
+                    <div class="card full-width-card">
+                        <h3>SCANNED_THREAD_EVALUATION</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SUBREDDIT</th>
+                                        <th>POST TITLE</th>
+                                        <th>RELEVANCE</th>
+                                        <th>COMMENTS</th>
+                                        <th>SCORE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="threads-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
